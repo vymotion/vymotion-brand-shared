@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<!--
+  TEMPLATE VYMOTION · Buono, retro · v2.1.0
+  Tela 2481 × 1169 px. Riferimento: esempi/approvati/04, 06, 08.
+  REGOLE PER L'AI: cambia SOLO i testi con data-slot. Nel paragrafo metti in <b> solo 2–3
+  informazioni chiave. Prezzi e scadenze li fornisce la persona: mai inventarli.
+  Decorazione natalizia facoltativa: <body class="natale">.
+-->
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Vymotion · buono retro</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  @font-face { font-family: "League Gothic"; font-style: italic; font-weight: 400;
+    src: url("../assets/font/LeagueGothic-Italic.woff2") format("woff2"); }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { --verde: #588652; --nero: #1D1D1B; }
+  body { width: 2481px; height: 1169px; position: relative; overflow: hidden; background: #FFFFFF;
+    color: var(--nero); font-family: Inter, Arial, sans-serif; }
+  body.natale { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='500'%3E%3Cg stroke='%23588652' stroke-opacity='.28' stroke-width='3' fill='none'%3E%3Cpath d='M105 95v60M75 125h60M84 104l42 42M126 104l-42 42'/%3E%3Cpath d='M355 345v60M325 375h60M334 354l42 42M376 354l-42 42'/%3E%3C/g%3E%3Cg fill='%23588652' fill-opacity='.18'%3E%3Ccircle cx='380' cy='95' r='7'/%3E%3Ccircle cx='130' cy='395' r='7'/%3E%3C/g%3E%3C/svg%3E"); }
+  .d { font-family: "League Gothic", sans-serif; font-style: italic; font-weight: 400; font-synthesis: none; text-transform: uppercase;
+    letter-spacing: -0.02em; line-height: .9; }
+  .eyebrow { font-weight: 600; font-size: 40px; letter-spacing: .2em; text-transform: uppercase; }
+
+  .titolo { position: absolute; left: 130px; top: 138px; font-size: 118px; white-space: nowrap; }
+  .badge { position: absolute; left: 160px; top: 253px; height: 153px; padding: 0 70px 0 60px;
+    background: var(--verde); transform: skewX(-18deg); border-radius: 12px; display: flex; align-items: center; }
+  .badge b { transform: skewX(18deg); color: #FFFFFF; font-weight: 400; font-size: 140px; }
+  .testo { position: absolute; left: 125px; top: 462px; width: 1460px; font-size: 40px; line-height: 1.5; }
+  .testo b { font-weight: 600; }
+
+  .dove { position: absolute; left: 262px; top: 742px; color: #3F6139; }
+  .pin { position: absolute; left: 128px; top: 800px; width: 88px; fill: var(--verde); }
+  .via { position: absolute; left: 270px; top: 790px; font-size: 136px; }
+  .citta { position: absolute; left: 268px; top: 918px; font-size: 70px; color: #6B6B6A; }
+  .barra { position: absolute; left: 878px; top: 782px; width: 12px; height: 218px; background: var(--verde); transform: skewX(-18deg); }
+  .firma { position: absolute; left: 965px; top: 818px; width: 600px; font-size: 82px; color: #3F6139; }
+
+  /* pannello verde: lato sinistro ~8,5°, striscia grigia parallela */
+  .striscia { position: absolute; inset: 0; background: rgba(157,157,156,.35);
+    clip-path: polygon(1801px 0, 2481px 0, 2481px 1169px, 1626px 1169px); }
+  .pannello { position: absolute; inset: 0; background: var(--verde);
+    clip-path: polygon(1861px 0, 2481px 0, 2481px 1169px, 1686px 1169px); }
+  .logo { position: absolute; left: 1895px; top: 120px; width: 466px; }
+  .p { position: absolute; left: 1895px; color: #FFFFFF; }
+  .p.eyebrow { color: rgba(255,255,255,.85); }
+  .p.d { font-size: 128px; }
+  .mail { font-weight: 600; font-size: 44px; }
+</style>
+</head>
+<body class="natale">
+  <h1 class="titolo d" data-slot="titolo">Il punto zero della tua vitalità</h1>
+  <div class="badge"><b class="d" data-slot="servizio">Vymotion checkup</b></div>
+  <p class="testo" data-slot="testo">Con questo buono hai il <b>[DATO DA VALIDARE]</b> sul Check-Up che misura come stai oggi e da cui parte il tuo <b>percorso personalizzato</b>: sai da dove parti, capisci cosa migliorare.</p>
+
+  <p class="dove eyebrow">Dove</p>
+  <svg class="pin" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+  <p class="via d">Viale Piave 21</p>
+  <p class="citta d">Pessano con Bornago (MI)</p>
+  <i class="barra"></i>
+  <p class="firma d">Un ecosistema dedicato al tuo benessere</p>
+
+  <div class="striscia"></div>
+  <div class="pannello"></div>
+  <img class="logo" src="../assets/logo/vymotion-logo-bianco.svg" alt="Vymotion">
+  <p class="p eyebrow" style="top:330px">Valido fino al</p>
+  <p class="p d" style="top:390px" data-slot="scadenza">[Data]</p>
+  <p class="p eyebrow" style="top:540px">Prenota</p>
+  <p class="p d" style="top:595px">335 640 9127</p>
+  <p class="p mail" style="top:715px">info@vymotion.com</p>
+</body>
+</html>

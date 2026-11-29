@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<!--
+  TEMPLATE VYMOTION · Volantino A5 verticale · v2.1.0
+  Tela 1748 × 2480 px = A5 a 300 dpi. Riferimento: esempi/approvati/01 (scuro) e 02 (chiaro).
+  REGOLE PER L'AI: cambia SOLO il testo degli elementi con data-slot e la foto (data-slot="foto").
+  Variante chiara: <body class="chiaro">. Non spostare, ridimensionare o ricolorare altro.
+  Esporta: PNG 1748×2480 (stampa: aggiungi 3 mm di abbondanza in tipografia).
+-->
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Vymotion · volantino A5</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  @font-face { font-family: "League Gothic"; font-style: italic; font-weight: 400;
+    src: url("../assets/font/LeagueGothic-Italic.woff2") format("woff2"); }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { --verde: #588652; --nero: #1D1D1B; --grigio: #9D9D9C; }
+  body { width: 1748px; height: 2480px; position: relative; overflow: hidden;
+    background: var(--nero); color: #FFFFFF; font-family: Inter, Arial, sans-serif; }
+  .d { font-family: "League Gothic", sans-serif; font-style: italic; font-weight: 400; font-synthesis: none; text-transform: uppercase;
+    letter-spacing: -0.02em; line-height: .88; }
+  .v { color: var(--verde); }
+
+  .foto { position: absolute; left: 0; top: 0; width: 1748px; height: 1140px; object-fit: cover;
+    filter: saturate(.55) brightness(.85); }
+  .velo { position: absolute; left: 0; top: 0; width: 1748px; height: 360px;
+    background: linear-gradient(rgba(29,29,27,.55), rgba(29,29,27,0)); }
+  .pannello-logo { display: none; }
+  .logo { position: absolute; left: 121px; top: 121px; width: 527px; }
+  .tagline { position: absolute; right: 121px; top: 134px; font-size: 64px; }
+
+  .chev-alto { position: absolute; left: 124px; top: 390px; height: 317px; }
+  .chev-dx { position: absolute; left: 1411px; top: 1205px; height: 357px; }
+  .chev-dx-bianco { display: none; }
+
+  /* fascia titolo: verde pieno, sale verso destra di 3°, ombra grigia sotto */
+  .fascia { position: absolute; left: -10px; top: 756px; width: 1768px; height: 458px;
+    background: var(--verde); clip-path: polygon(0 19.4%, 100% 0, 100% 80.6%, 0 100%); }
+  .fascia-ombra { position: absolute; left: -10px; top: 780px; width: 1768px; height: 458px;
+    background: rgba(157,157,156,.35); clip-path: polygon(0 19.4%, 100% 0, 100% 80.6%, 0 100%); }
+
+  .titolo { position: absolute; left: 121px; top: 840px; width: 1506px; font-size: 326px; }
+  .titolo span { display: block; }
+  .t1 { text-shadow: 14px 14px 0 var(--nero); }
+  .t2 { margin-top: 10px; padding-left: 130px; text-shadow: 14px 14px 0 var(--verde); }
+
+  .badge { position: absolute; left: 255px; top: 1520px; height: 86px; padding: 0 44px;
+    background: var(--verde); transform: skewX(-18deg); border-radius: 8px;
+    display: flex; align-items: center; }
+  .badge b { transform: skewX(18deg); font-weight: 400; font-size: 64px; }
+  .data { position: absolute; left: 250px; top: 1620px; font-size: 200px; display: flex; gap: 34px; align-items: center; }
+  .barra { width: 12px; height: 190px; background: var(--verde); transform: skewX(-18deg); }
+  .supporto { position: absolute; left: 250px; top: 1870px; font-size: 70px; }
+
+  .info { position: absolute; left: 230px; top: 1990px; width: 1340px; display: flex; justify-content: space-between; }
+  .voce { display: flex; gap: 26px; }
+  .voce .barra { height: 150px; width: 10px; }
+  .voce .d { font-size: 76px; }
+  .voce p { font-size: 40px; margin-top: 10px; color: #D4D4D2; }
+
+  .contatti { position: absolute; left: 250px; top: 2170px; display: flex; align-items: center; gap: 36px; white-space: nowrap; }
+  .icona { width: 78px; height: 78px; fill: var(--verde); }
+  .indirizzo .d { font-size: 104px; }
+  .indirizzo .citta { font-size: 54px; color: var(--grigio); margin-top: 6px; }
+  .telefono { font-size: 96px; }
+
+  /* ---------- variante chiara (esempio 02) ---------- */
+  body.chiaro { background: #FFFFFF; color: var(--nero); }
+  body.chiaro .velo { display: none; }
+  body.chiaro .pannello-logo { display: block; position: absolute; left: 0; top: 0; width: 800px; height: 270px;
+    background: var(--verde); clip-path: polygon(0 0, 100% 0, 88% 100%, 0 100%); border-bottom-right-radius: 40px; }
+  body.chiaro .fascia { top: 700px; height: 760px; clip-path: polygon(0 11.7%, 100% 0, 100% 88.3%, 0 100%); }
+  body.chiaro .fascia-ombra { top: 730px; height: 760px; clip-path: polygon(0 11.7%, 100% 0, 100% 88.3%, 0 100%); }
+  body.chiaro .titolo, body.chiaro .titolo .t2 { color: #FFFFFF; }
+  body.chiaro .t2 { padding-left: 40px; text-shadow: 14px 14px 0 var(--nero); }
+  body.chiaro .chev-dx { display: none; }
+  body.chiaro .chev-dx-bianco { display: block; position: absolute; left: 1310px; top: 1160px; height: 300px; }
+  body.chiaro .data, body.chiaro .supporto { color: var(--nero); }
+  body.chiaro .info { left: 175px; width: 1400px; padding: 36px 60px 36px 90px; background: var(--verde);
+    border-radius: 24px; transform: skewX(-6deg); color: #FFFFFF; top: 1935px; }
+  body.chiaro .info > * { transform: skewX(6deg); }
+  body.chiaro .info .barra { background: rgba(255,255,255,.5); }
+  body.chiaro .voce p { color: #FFFFFF; }
+  body.chiaro .info .d { color: #FFFFFF; }
+  body.chiaro .contatti { top: 2190px; }
+  body.chiaro .badge { top: 1495px; }
+  body.chiaro .data { top: 1590px; }
+  body.chiaro .supporto { top: 1825px; }
+  body.chiaro .citta { color: #6B6B6A; }
+</style>
+</head>
+<body>
+  <img class="foto" data-slot="foto" src="FOTO.jpg" alt="[descrizione foto]">
+  <div class="velo"></div>
+  <div class="pannello-logo"></div>
+  <img class="logo" src="../assets/logo/vymotion-logo-bianco.svg" alt="Vymotion">
+  <p class="tagline d">Un ecosistema dedicato al tuo benessere</p>
+  <img class="chev-alto" src="../assets/forme/chevron-verde.svg" alt="">
+
+  <div class="fascia-ombra"></div>
+  <div class="fascia"></div>
+  <h1 class="titolo d"><span class="t1" data-slot="titolo-1">Inaugurazione</span><span class="t2" data-slot="titolo-2">Vymotion!</span></h1>
+  <img class="chev-dx" src="../assets/forme/chevron-verde.svg" alt="">
+  <img class="chev-dx-bianco" src="../assets/forme/chevron-bianco.svg" alt="">
+
+  <div class="badge"><b class="d" data-slot="giorno">Sabato</b></div>
+  <p class="data d"><span data-slot="data">19 dicembre 2026</span><i class="barra"></i><span data-slot="ora">Ore 16</span></p>
+  <p class="supporto d" data-slot="supporto">Vieni a scoprire il nostro nuovo spazio dedicato alla <span class="v">tua vitalità</span></p>
+
+  <div class="info">
+    <div class="voce"><i class="barra"></i><div><p class="d" data-slot="voce-1">Taglio del nastro</p><p data-slot="voce-1-sotto">con il Sindaco</p></div></div>
+    <div class="voce"><i class="barra"></i><div><p class="d" data-slot="voce-2">Giochi</p><p data-slot="voce-2-sotto">con premi</p></div></div>
+    <div class="voce"><i class="barra"></i><div><p class="d" data-slot="voce-3">Buffet</p><p data-slot="voce-3-sotto">e spumante</p></div></div>
+  </div>
+
+  <div class="contatti">
+    <svg class="icona" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+    <div class="indirizzo"><p class="d">Viale Piave 21</p><p class="citta d">Pessano con Bornago (MI)</p></div>
+    <i class="barra" style="height:170px"></i>
+    <svg class="icona" viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+    <p class="telefono d">335 640 9127</p>
+  </div>
+</body>
+</html>

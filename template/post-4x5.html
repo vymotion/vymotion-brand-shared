@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<!--
+  TEMPLATE VYMOTION · Post verticale 1080 × 1350 · v2.1.0
+  Costruito con i mattoni del canone (fascia/badge 18°, chevron al bordo destro, foto B/N con velo).
+  Riferimento di gerarchia: esempi/approvati/10 (senza verde fluo, pennellate e icone in cerchi).
+  REGOLE PER L'AI: cambia SOLO i testi con data-slot e la foto. Massimo due livelli di testo:
+  titolo + una riga; il resto va nella caption. Una sola CTA, massimo 3 parole (~18 caratteri).
+  Logo SEMPRE in alto (qui a sinistra). Margine di 80 px uguale sui quattro lati per testi e logo.
+-->
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Vymotion · post 4:5</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  @font-face { font-family: "League Gothic"; font-style: italic; font-weight: 400;
+    src: url("../assets/font/LeagueGothic-Italic.woff2") format("woff2"); }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { --verde: #588652; --nero: #1D1D1B; }
+  body { width: 1080px; height: 1350px; position: relative; overflow: hidden; background: var(--nero);
+    color: #FFFFFF; font-family: Inter, Arial, sans-serif; }
+  .d { font-family: "League Gothic", sans-serif; font-style: italic; font-weight: 400; font-synthesis: none; text-transform: uppercase;
+    letter-spacing: -0.02em; line-height: .9; }
+  .foto { position: absolute; inset: 0; width: 1080px; height: 1350px; object-fit: cover;
+    filter: grayscale(1) brightness(.75); }
+  .velo { position: absolute; inset: 0;
+    background: linear-gradient(rgba(29,29,27,.88) 0%, rgba(29,29,27,.55) 45%, rgba(29,29,27,.2) 70%, rgba(29,29,27,.85) 100%); }
+  .titolo { position: absolute; left: 80px; top: 196px; width: 920px; font-size: 124px; text-wrap: balance;
+    text-shadow: 6px 6px 0 rgba(29,29,27,.6); }
+  .titolo em { font-style: italic; color: var(--verde); }
+  .riga { position: absolute; left: 96px; top: 610px; display: flex; align-items: center; gap: 30px; }
+  .badge { height: 116px; padding: 0 40px; background: var(--verde); transform: skewX(-18deg);
+    border-radius: 10px; display: flex; align-items: center; }
+  .badge b { transform: skewX(18deg); font-weight: 400; font-size: 104px; }
+  .riga .d.testo { font-size: 104px; }
+  .supporto { position: absolute; left: 80px; top: 770px; width: 640px; font-size: 38px; line-height: 1.5; color: #D4D4D2; }
+  .supporto b { color: #FFFFFF; font-weight: 600; }
+  .chevron { position: absolute; left: 870px; top: 960px; height: 216px; }
+  .cta { position: absolute; left: 80px; top: 1174px; height: 96px; padding: 0 52px; border-radius: 999px;
+    background: var(--verde); display: flex; align-items: center; font-weight: 600; font-size: 38px; }
+  .logo { position: absolute; left: 80px; top: 80px; width: 300px; }
+</style>
+</head>
+<body>
+  <img class="foto" data-slot="foto" src="FOTO.jpg" alt="[descrizione foto]">
+  <div class="velo"></div>
+  <h1 class="titolo d" data-slot="titolo">Da anni vuoi iniziare ma <em>l&#39;ambiente non fa per te?</em></h1>
+  <div class="riga"><div class="badge"><b class="d" data-slot="badge">Prova</b></div><p class="d testo" data-slot="badge-dopo">Vymotion Training</p></div>
+  <p class="supporto" data-slot="supporto">Piccoli gruppi, un'ora, un coach che ti segue. <b>La prima sessione è gratuita.</b></p>
+  <img class="chevron" src="../assets/forme/chevron-verde.svg" alt="">
+  <p class="cta" data-slot="cta">Scrivici PROVA</p>
+  <img class="logo" src="../assets/logo/vymotion-logo-bianco.svg" alt="Vymotion">
+</body>
+</html>
