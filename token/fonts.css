@@ -1,0 +1,33 @@
+/* ============================================================
+   VYMOTION — WEBFONTS
+   League Gothic = display (titoli), SEMPRE italic + MAIUSCOLO.
+   Inter = corpo/UI.
+   Fonte: vymotion-site/src/app/globals.css (blocchi @font-face)
+          + vymotion-site/src/app/layout.tsx (Inter via next/font).
+   I due .woff2 ufficiali sono in ../assets/font/.
+   ============================================================ */
+
+@font-face {
+  font-family: "League Gothic";
+  src: url("../assets/font/LeagueGothic-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "League Gothic";
+  src: url("../assets/font/LeagueGothic-Italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* Inter — sul sito è self-hosted da next/font (layout.tsx: subset latin,
+   pesi 400/500/600/700, display swap, esposto come var(--font-inter)).
+   Fuori da Next.js: fornire i .woff2 di Inter o caricarla da Google Fonts.
+   Nessun binario di Inter è incluso in questo pacchetto. */
+:root {
+  /* fallback quando --font-inter non è iniettata da next/font */
+  --font-inter: "Inter";
+}

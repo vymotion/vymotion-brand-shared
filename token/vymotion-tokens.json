@@ -1,0 +1,334 @@
+{
+  "$meta": {
+    "name": "Vymotion Design System",
+    "version": "2.0.0-draft.2",
+    "date": "2026-07-18",
+    "scope": [
+      "app-clienti (gym-member-app)",
+      "gestionale (gestionalepalestra)"
+    ],
+    "fonte-design": "Progetto Claude Design 'Vymotion Design System' (dac052db) — derivato dal brand ufficiale vymotion/design-system. Questo file estende quei token al perimetro v2 (gestionale incluso) e recepisce l'audit del codice.",
+    "principi": [
+      "Fonte di verità di brand: il progetto Claude Design. Fonte di verità implementativa: questo file, tradotto nel blocco @theme di src/styles.css dei due progetti Lovable.",
+      "REGOLA DURA: nei componenti sono VIETATI i colori hex/rgb/oklch inline. Solo classi Tailwind generate dai token.",
+      "Due livelli: primitive (vy.*) -> semantici (surface/text/semantic/judgment/tier). I componenti usano SOLO i semantici.",
+      "Il verde è ACCENTO, mai riempimento totale: il brand respira sul bianco.",
+      "App e gestionale condividono TUTTI i token. L'unica differenza legittima è la densità (density.*).",
+      "White-label: si cambiano SOLO brand.* e typography.display; il resto è derivato o neutro."
+    ],
+    "decisioni-v2": [
+      "VERDE UNIFICATO su #588652 (valore brand ufficiale). Migrare le 4 varianti dell'app (#578552, #578652, #4a7c59, #4a7546) e il viola #7C3AED del gestionale.",
+      "ROSSO UNIFICATO su #D64545 (i 5 rossi dell'app e i 3 del gestionale spariscono).",
+      "Neutri: scala CALDA derivata dal brand (nero caldo #1D1D1B, non #000; grigi 9D9D9C/D6D6D5/F4F4F3), non la scala Tailwind gray del gestionale."
+    ],
+    "shared": "copia per skills/vymotion-brand-shared, 2026-11-26"
+  },
+  "brand": {
+    "$description": "Identità del tenant. UNICA sezione da cambiare per il white-label (insieme al logo su Storage).",
+    "primary": "#588652",
+    "primary-hover": "#3F6139",
+    "primary-deep": "#2C4A2A",
+    "primary-soft": "#E8F0E7",
+    "primary-tint": "rgba(88,134,82,0.12)",
+    "on-primary": "#FFFFFF",
+    "dark-context": {
+      "$description": "Tema scuro brand per onboarding/auth (ex --vy-*).",
+      "bg": "#000000",
+      "fg": "#FFFFFF",
+      "accent": "#588652",
+      "muted": "#CCCCCC"
+    }
+  },
+  "neutral": {
+    "$description": "Scala grigi CALDA unica, interpolata dai valori brand (#1D1D1B, #9D9D9C, #D6D6D5, #F4F4F3). Sostituisce i grigi ad-hoc dell'app e la scala Tailwind del gestionale.",
+    "0": "#FFFFFF",
+    "50": "#F6F6F6",
+    "100": "#F4F4F3",
+    "200": "#ECECEB",
+    "300": "#D6D6D5",
+    "400": "#B5B5B4",
+    "500": "#9D9D9C",
+    "600": "#7A7A79",
+    "700": "#555555",
+    "800": "#3A3A38",
+    "900": "#1D1D1B"
+  },
+  "surface": {
+    "page": "{neutral.50}",
+    "card": "{neutral.0}",
+    "sunken": "{neutral.100}",
+    "border": "{neutral.300}",
+    "divider": "#CCCCCC",
+    "overlay": "rgba(29,29,27,0.5)"
+  },
+  "text": {
+    "primary": "{neutral.900}",
+    "secondary": "{neutral.700}",
+    "muted": "{neutral.500}",
+    "disabled": "{neutral.400}",
+    "inverse": "#FFFFFF",
+    "brand": "{brand.primary}"
+  },
+  "semantic": {
+    "$description": "Stati di sistema. Terna: solid (riempimenti/barre), fg (testo su bg soft), bg (sfondi soft), border. Solid = valori brand ufficiali; coppie fg/bg raffinate dall'app (lib/checkup.ts).",
+    "success": {
+      "solid": "#588652",
+      "fg": "#3F6139",
+      "bg": "#E8F0E7",
+      "border": "#CFE3CB"
+    },
+    "warning": {
+      "solid": "#E8923A",
+      "fg": "#A3701C",
+      "bg": "#FDF3DC",
+      "border": "#F3E3BB"
+    },
+    "danger": {
+      "solid": "#D64545",
+      "fg": "#A94444",
+      "bg": "#FDEAEA",
+      "border": "#F2C9C6"
+    },
+    "info": {
+      "solid": "#41639C",
+      "fg": "#2C4A80",
+      "bg": "#EAF0F8",
+      "border": "#C9D6EA"
+    }
+  },
+  "judgment": {
+    "$description": "Barre di giudizio Check-Up (Negativa / Buona / Ottima) — alias dei semantici: stessa lingua visiva in app (lettura) e gestionale (compilazione).",
+    "ottima": "{semantic.success}",
+    "buona": "{semantic.warning}",
+    "negativa": "{semantic.danger}",
+    "neutra": {
+      "solid": "{neutral.300}",
+      "fg": "{neutral.600}",
+      "bg": "{neutral.100}",
+      "border": "{neutral.200}"
+    }
+  },
+  "tier": {
+    "$description": "Famiglie colore catalogo (card piano, badge wallet) — uguali nelle due app. Uniche superfici con gradiente ammesse nel sistema.",
+    "base": {
+      "solid": "#588652",
+      "gradient": "linear-gradient(150deg,#4A7546 0%,#3A5E37 55%,#2C4A2A 100%)"
+    },
+    "plus": {
+      "solid": "#2BA18D",
+      "gradient": "linear-gradient(145deg,#1F7A6E 0%,#2BA18D 50%,#1D6E60 100%)"
+    },
+    "pro": {
+      "solid": "#8A3CA0",
+      "gradient": "linear-gradient(140deg,#4A2C6E 0%,#8A3CA0 38%,#B05AC0 58%,#5A3488 100%)"
+    },
+    "personal": {
+      "solid": "#41639C",
+      "gradient": "linear-gradient(150deg,#41639C 0%,#2C4A80 55%,#1C3459 100%)"
+    }
+  },
+  "typography": {
+    "display": {
+      "$description": "League Gothic Italic — SEMPRE corsivo + MAIUSCOLO. Un solo file font (woff2, già in app e nel progetto Claude Design; da portare nel gestionale). Tecnica firma: parole-chiave del titolo in verde, il resto in nero caldo.",
+      "family": "'League Gothic Italic', 'League Gothic', 'Bebas Neue', system-ui, sans-serif",
+      "weight": 400,
+      "transform": "uppercase",
+      "tracking": "-0.02em",
+      "leading": 0.95,
+      "scale": {
+        "hero": "40px",
+        "page": "36px",
+        "section": "28px",
+        "card": "24px"
+      },
+      "uso-gestionale": "Titoli di pagina e numeri-eroe delle metriche dashboard. MAI su label, tabelle, form."
+    },
+    "body": {
+      "family": "'Inter', system-ui, sans-serif",
+      "weights": {
+        "regular": 400,
+        "medium": 500,
+        "semibold": 600,
+        "bold": 700
+      },
+      "scale": {
+        "xs": "12px",
+        "sm": "13px",
+        "base-dense": "14px",
+        "base": "16px",
+        "lg": "18px"
+      },
+      "eyebrow": "MAIUSCOLO, tracking ampio, 11-12px, colore muted (es. 'CODICE CLIENTE · VYM-0428')"
+    }
+  },
+  "radius": {
+    "$description": "Scala brand: 6 / 12 / 16 / 20 / 24 / pill.",
+    "sm": "6px",
+    "md": "12px",
+    "lg": "16px",
+    "xl": "20px",
+    "2xl": "24px",
+    "pill": "9999px",
+    "uso": {
+      "input-badge": "sm",
+      "card": "lg (rounded-2xl 16px)",
+      "modal-drawer": "xl",
+      "bottoni-chip-tab": "pill"
+    }
+  },
+  "shapes": {
+    "$description": "La firma del brand: sistema diagonale (inclinazioni date dai file e dai valori qui, mai \"45°\"). Parallelogramma (verde pieno = accento; grigio-trasparenza = profondità/ombra sfalsata), chevron a V a opacità decrescente, foto SEMPRE in cornice diagonale. Nel gestionale: usare con parsimonia (header di pagina, stati vuoti), mai nelle tabelle operative.",
+    "shadow-shape": "rgba(157,157,156,0.35)",
+    "chevronAsset": {
+      "file": "assets/forme/chevron-verde.svg",
+      "fileWhite": "assets/forme/chevron-bianco.svg",
+      "ratio": 1.374,
+      "opacity": [
+        1,
+        0.9,
+        0.45
+      ],
+      "rule": "usare sempre il file, solo scalato in proporzione"
+    },
+    "offsetRatio": {
+      "value": 0.064,
+      "rule": "ombra sfalsata = 6.4% del lato corto, in basso a destra"
+    }
+  },
+  "elevation": {
+    "card": "0 1px 2px rgba(29,29,27,0.04), 0 4px 16px rgba(29,29,27,0.04)",
+    "overlay": "0 12px 32px rgba(29,29,27,0.16)",
+    "regola": "Ombra due strati leggerissima; niente bordi colorati decorativi (unico left-border ammesso: alert scadenza)."
+  },
+  "motion": {
+    "regola": "Sobria: 80-300ms ease su colore/opacità/posizione; barre animano width 300ms; niente bounce né loop decorativi."
+  },
+  "craft": {
+    "$description": "Regole di artigianato tipografico con numeri concreti (dal corso 'Make Any UI Look Premium', vedi design/ux-psychology/04-*.md). Sono vincoli di implementazione, non solo linee guida.",
+    "line-height": {
+      "$regola": "L'interlinea si stringe man mano che il testo cresce. SEMPRE senza unità (scala col font-size), mai in px.",
+      "display": "1.0–1.1",
+      "subhead": "1.25–1.4",
+      "body": "1.5–1.65"
+    },
+    "tracking": {
+      "$regola": "Testo grande = meno spazio. Maiuscolo piccolo = più spazio.",
+      "titolo": "-0.03 / -0.04em",
+      "sottotitolo": "-0.01 / -0.02em",
+      "corpo": "0em",
+      "etichetta-maiuscola": "+0.06 / +0.1em"
+    },
+    "heading-space": {
+      "$regola": "Lo spazio SOPRA un titolo deve essere 3–4 volte quello SOTTO: il titolo appartiene al testo che introduce.",
+      "esempio": "40px sopra · 10px sotto"
+    },
+    "measure": {
+      "$regola": "45–75 caratteri per riga, ideale ~66. Contenitori larghi sì, testo largo no.",
+      "implementazione": "max-width: 65ch sul testo di corpo"
+    },
+    "weights": {
+      "$regola": "Due pesi bastano. Mai sotto 400 al di sotto dei 20px. Stacco netto tra corpo ed enfasi: 400→600, non 400→500.",
+      "corpo": 400,
+      "enfasi-ui": 600,
+      "display": "700–800 (per noi lo fa League Gothic)"
+    },
+    "hierarchy": {
+      "$regola": "Peso > colore > maiuscolo/tracking > DIMENSIONE. La dimensione è l'ultima leva, non la prima. Tre o quattro dimensioni in tutto il prodotto sono abbondanti."
+    },
+    "numerals": {
+      "$regola": "Cifre tabulari ovunque i numeri si allineino o cambino, così le colonne non tremano. Corpo del testo con le proporzionali di default.",
+      "css": "font-variant-numeric: tabular-nums (fallback font-feature-settings: 'tnum')",
+      "dove-per-noi": "ingressi rimasti · contatore allenamenti · prezzi catalogo · orari calendario · tabelle del gestionale · timer"
+    },
+    "line-breaks": {
+      "$regola": "Mai una parola sola sull'ultima riga.",
+      "titoli": "text-wrap: balance",
+      "corpo": "text-wrap: pretty"
+    },
+    "responsive-type": {
+      "$regola": "Nessuna dimensione fissa sui titoli.",
+      "css": "clamp(min, preferito, max) — es. clamp(28px, 8vw, 56px); usare cqi invece di vw quando il componente scala per conto suo"
+    },
+    "contrasto": {
+      "$regola": "Testo leggibile a 4.5:1 o meglio. Su bianco il limite pratico per il corpo è circa #8a.",
+      "⚠️-da-verificare": "text.muted = neutral.500 (#9D9D9C) è PIÙ CHIARO di quel limite: da misurare. Se non passa, resta ammesso solo per elementi decorativi e testo grande, MAI per testo di corpo. Controllo rilevante anche per la pubblicazione sugli store."
+    },
+    "superfici": {
+      "$regola": "Come una card si stacca dalla pagina. SCEGLIERNE UNA e usarla ovunque: l'unico vero errore è mescolare a caso card piene, bordate e con ombra nella stessa interfaccia.",
+      "opzione-a": "riempimento più chiaro della pagina + filo di bordo sottilissimo (morbido, indulgente, buono quando un gruppo di card deve sembrare un pannello unico)",
+      "opzione-b": "solo filo di bordo, nessun cambio di riempimento (il più preciso e difficile da sbagliare)",
+      "ombre": "Su schermi DENSI le ombre si sommano in rumore: dieci card = dieci aloni che competono coi dati. App clienti (poche card, mobile) → l'ombra morbida a due strati può restare. GESTIONALE (tabelle, liste, dashboard) → piatto, una sola strategia."
+    },
+    "gradienti": {
+      "$regola": "Un gradiente si spende TUTTO il budget di colore: una volta che c'è, il resto deve stare zitto. Sottile = sicuro; forte funziona solo se nient'altro fa rumore.",
+      "dove-va": "nello sfondo o nel contenuto — MAI su bottoni e titoli (datano la schermata). Elementi piatti, colore pieno, testo pulito.",
+      "⚠️-da-verificare": "Nella hero della Home impiliamo due gradienti (sfondo collina + carte-tier) più anello e chip semantici: rischio 'troppe cose colorate'. Se risulta affollato, smorzare il gradiente di sfondo quasi all'impercettibile e lasciare il colore alle carte."
+    },
+    "tabelle-dense": {
+      "$regola": "Più la tabella è densa, più deve essere silenziosa. Divisori sottili invece di righe zebrate; monocromatico; una spunta semplice invece di cerchietti verdi/rossi; etichette di sezione piccole e sommesse; UN solo elemento evidenziato (es. il piano guida). Il colore serve solo a guidare l'occhio.",
+      "dove-per-noi": "liste clienti e abbonamenti del gestionale · eventuale confronto piani nel catalogo"
+    },
+    "modali": {
+      "$regola": "Una modale è un momento: segnala la posta in gioco (icona e bottone rossi se distruttiva), NOMINA la conseguenza reale invece di genericità, ordina la lettura (icona → titolo forte → dettaglio attenuato), un annulla discreto accanto a UN solo bottone di pericolo, e spegni l'app dietro perché resti solo la decisione.",
+      "dove-per-noi": "cancellazione account (obbligatoria per App Store) · disdetta prenotazione (versione più leggera)"
+    },
+    "dark-mode": {
+      "$regola": "Tre regole. (1) La superficie più scura va IN FONDO: la pagina è il pavimento, ogni strato che viene avanti è una tacca più chiaro (sfondo → card → popover/modale). (2) Stratificare al contrario è peggio che non stratificare: una superficie davanti più scura della pagina si legge come un buco. (3) Dare agli scuri un accenno di tinta (blu/viola freddo), spostando OGNI valore della stessa piccola quantità: è l'uniformità il trucco.",
+      "nota": "Il nostro contesto scuro di onboarding usa #000 puro — cioè il default che 'si vede'. Da rivedere se diventa un tema."
+    },
+    "componenti-sette-mosse": {
+      "$regola": "Checklist per far sembrare un componente progettato invece che di default. Da usare in fase di vestizione, componente per componente.",
+      "1-forma": "angoli ammorbiditi, impegnarsi su un raggio",
+      "2-spazio": "padding generoso invece che stretto",
+      "3-profondità": "UNA ombra morbida (o una superficie, vedi 'superfici'), mai un riquadro netto da 1px",
+      "4-gerarchia": "guidare con peso e colore, non con la dimensione",
+      "5-colore": "neutri + un accento usato di proposito",
+      "6-stati": "hover, focus, attivo, selezionato — tutti stilati",
+      "7-dettaglio": "divisori, allineamento, spunte e icone vere"
+    },
+    "motion-jobs": {
+      "$regola": "Il movimento deve fare almeno uno di questi quattro mestieri, altrimenti è rumore. Nominare il mestiere PRIMA di aggiungere l'animazione.",
+      "1": "spiega il prodotto",
+      "2": "fa sembrare curato",
+      "3": "guida l'occhio",
+      "4": "mostra personalità (in un punto solo: condimento, non piatto principale)"
+    }
+  },
+  "scroll-orizzontale": {
+    "regola": "MAI scrollbar/linee/frecce sui carousel orizzontali: l'affordance è il peek (la card successiva si intravede tagliata dal bordo). Page dots solo su elementi paginati full-width (hero, carousel comunicazioni). Decisione Simone 2026-07-18, riferimento Apple Store."
+  },
+  "density": {
+    "$description": "L'UNICA divergenza ammessa tra le due app.",
+    "app": {
+      "base-font": "16px",
+      "touch-target-min": "44px",
+      "card-padding": "20-24px",
+      "nav": "bottom tab bar 5 voci, colonna max 448px"
+    },
+    "gestionale": {
+      "base-font": "14px",
+      "touch-target-min": "36px",
+      "card-padding": "16px",
+      "nav": "sidebar + header"
+    }
+  },
+  "shadcn-mapping": {
+    "$description": "Riversamento dei semantici nelle variabili @theme di Tailwind/shadcn: i 46 componenti ui/ (identici nei due repo) ereditano il tema SENZA modifiche. Bottone primario = pill verde, non il default scuro shadcn.",
+    "--color-primary": "{brand.primary}",
+    "--color-primary-foreground": "{brand.on-primary}",
+    "--color-background": "{surface.page}",
+    "--color-card": "{surface.card}",
+    "--color-foreground": "{text.primary}",
+    "--color-muted": "{surface.sunken}",
+    "--color-muted-foreground": "{text.muted}",
+    "--color-secondary": "{surface.sunken}",
+    "--color-secondary-foreground": "{text.secondary}",
+    "--color-accent": "{brand.primary-soft}",
+    "--color-accent-foreground": "{brand.primary-hover}",
+    "--color-destructive": "{semantic.danger.solid}",
+    "--color-destructive-foreground": "#FFFFFF",
+    "--color-border": "{surface.border}",
+    "--color-input": "{surface.border}",
+    "--color-ring": "{brand.primary}"
+  }
+}

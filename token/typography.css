@@ -1,0 +1,73 @@
+/* ============================================================
+   VYMOTION — TIPOGRAFIA
+   Fonte: vymotion-site/src/styles/tokens.css + globals.css
+          (.vy-h1/h2/h3, .vy-eyebrow, .vy-p, .vy-lead*)
+          + design-tokens-v2.json (typography.*, craft.*).
+   Trattamento firma display: italic + MAIUSCOLO + tracking -0.02em.
+   ============================================================ */
+
+:root {
+  /* ---- Famiglie ---- */
+  --vy-font-display: "League Gothic", "Bebas Neue", "Oswald", sans-serif;
+  --vy-font-body: var(--font-inter), "Inter", system-ui, -apple-system, sans-serif;
+
+  /* ---- Trattamento firma del display ---- */
+  --vy-display-transform: uppercase;
+  --vy-display-style: italic;
+  --vy-display-tracking: -0.02em;
+  --vy-display-weight: 500;   /* globals.css: evita il faux-bold di League Gothic 400 */
+  --vy-display-leading: 0.95; /* h1 0.9 · h2 0.95 · h3 1 */
+
+  /* ---- Scala display del sito (clamp: mai px fissi sui titoli) ---- */
+  --vy-h1-size: clamp(64px, 7vw, 118px);
+  --vy-h1-leading: 0.9;
+  --vy-h2-size: clamp(42px, 4.5vw, 60px);
+  --vy-h2-leading: 0.95;
+  --vy-h3-size: clamp(20px, 2.4vw, 30px);
+  --vy-h3-leading: 1;
+
+  /* Tagli display fissi usati nel sito per numeri e prezzi */
+  --vy-num-hero: clamp(56px, 6vw, 84px); /* metricNum, home.module.css */
+  --vy-num-lg: 40px;                     /* statNum */
+  --vy-num-md: 34px;                     /* prezzo hero, PageHero.module.css */
+  --vy-num-sm: 30px;                     /* productPrice */
+  --vy-num-xs: 22px;                     /* featNum / cardEyebrowNum */
+
+  /* Scala display dei prodotti app/gestionale (design-tokens-v2.json) */
+  --vy-display-hero: 40px;
+  --vy-display-page: 36px;
+  --vy-display-section: 28px;
+  --vy-display-card: 24px;
+
+  /* ---- Corpo ---- */
+  --vy-text-body: 14.5px;   /* body del sito (globals.css) */
+  --vy-body-leading: 1.55;
+  --vy-text-xs: 12px;
+  --vy-text-sm: 13px;
+  --vy-text-base-dense: 14px; /* gestionale */
+  --vy-text-base: 16px;       /* app */
+  --vy-text-lg: 18px;
+
+  --vy-weight-regular: 400;
+  --vy-weight-medium: 500;
+  --vy-weight-semibold: 600;
+  --vy-weight-bold: 700;
+
+  /* ---- Eyebrow ---- */
+  --vy-eyebrow-size: 12.5px;         /* sito, globals.css */
+  --vy-eyebrow-weight: 600;
+  --vy-eyebrow-tracking: 0.16em;     /* sito; 0.14em nei titoli di colonna del footer */
+
+  /* ---- Craft (design-tokens-v2.json → craft.*) ---- */
+  --vy-leading-display: 1.05;  /* intervallo 1.0–1.1 */
+  --vy-leading-subhead: 1.3;   /* intervallo 1.25–1.4 */
+  --vy-leading-body: 1.55;     /* intervallo 1.5–1.65 */
+  --vy-measure: 65ch;          /* 45–75 caratteri per riga */
+}
+
+/* Cifre tabulari: ovunque un numero cambi o si allinei
+   (prezzi, contatori, orari, tabelle, timer). */
+.vy-tnum {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}

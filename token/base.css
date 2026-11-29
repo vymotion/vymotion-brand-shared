@@ -1,0 +1,202 @@
+/* ============================================================
+   VYMOTION — BASE + UTILITY DEL SITO
+   Copia fedele delle utility di vymotion-site/src/app/globals.css
+   (layout, ritmo chiaro/scuro, tipografia, card, badge, focus) più le
+   classi bottone estratte da src/components/ds/Button.module.css.
+   ============================================================ */
+
+/* ---- reset ---- */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+* { margin: 0; }
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  font-family: var(--vy-font-body);
+  font-weight: 400;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--vy-gray-ink);
+  background: var(--vy-white);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+img,
+svg { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; }
+ul { list-style: none; padding: 0; }
+
+/* ---- layout ---- */
+.vy-container {
+  width: 100%;
+  max-width: var(--vy-container-max);
+  margin-inline: auto;
+  padding-inline: var(--vy-space-8);
+}
+.vy-section { padding-block: var(--vy-space-24); }
+.vy-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--vy-gutter);
+}
+@media (max-width: 720px) {
+  .vy-section { padding-block: var(--vy-space-16); }
+  .vy-container { padding-inline: var(--vy-space-5); }
+}
+
+/* ---- ritmo chiaro/scuro ---- */
+.vy-bg-white { background: var(--vy-white); color: var(--vy-gray-ink); }
+.vy-bg-gray  { background: var(--vy-gray-bg); color: var(--vy-gray-ink); }
+.vy-bg-black { background: var(--vy-black); color: var(--vy-lead-dark); }
+
+/* ---- display / titoli ---- */
+.vy-display,
+.vy-h1,
+.vy-h2,
+.vy-h3 {
+  font-family: var(--vy-font-display);
+  font-weight: 500; /* evita il faux-bold di League Gothic 400 */
+  font-style: italic;
+  text-transform: uppercase;
+  letter-spacing: var(--vy-display-tracking);
+  color: var(--vy-black);
+}
+.vy-display { line-height: 0.9; }
+.vy-h1 { font-size: var(--vy-h1-size); line-height: 0.9; }
+.vy-h2 { font-size: var(--vy-h2-size); line-height: 0.95; }
+.vy-h3 { font-size: var(--vy-h3-size); line-height: 1; }
+
+/* parola-chiave verde dentro un titolo (la tecnica firma) */
+.vy-accent { color: var(--vy-green); }
+
+/* titoli su sfondo scuro / foto */
+.vy-on-dark .vy-h1,
+.vy-on-dark .vy-h2,
+.vy-on-dark .vy-h3,
+.vy-on-dark .vy-display { color: var(--vy-white); }
+.vy-on-dark .vy-accent { color: var(--vy-green); }
+/* dentro una card bianca i titoli restano neri anche in sezione scura */
+.vy-on-dark .vy-card .vy-h1,
+.vy-on-dark .vy-card .vy-h2,
+.vy-on-dark .vy-card .vy-h3 { color: var(--vy-black); }
+
+/* ---- eyebrow: label sopra ogni H2 ("04 — La prova") ---- */
+.vy-eyebrow {
+  display: inline-block;
+  font-family: var(--vy-font-body);
+  font-weight: 600;
+  font-size: 12.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--vy-green);
+}
+
+/* ---- corpo ---- */
+.vy-p { font-size: 14.5px; line-height: 1.55; color: var(--vy-gray-ink); }
+.vy-lead { font-size: 14.5px; line-height: 1.55; color: var(--vy-lead); }
+.vy-lead-dark { font-size: 14.5px; line-height: 1.55; color: var(--vy-lead-dark); }
+.vy-lead-onimg { font-size: 14.5px; line-height: 1.55; color: var(--vy-lead-onimg); }
+
+/* etichette del radar su schermi piccoli */
+@media (max-width: 640px) {
+  .vy-radar-label { font-size: 15px; }
+}
+
+/* ---- card ---- */
+.vy-card {
+  background: var(--vy-white);
+  border: 1px solid var(--vy-gray-light);
+  border-radius: var(--vy-radius-xl);
+  box-shadow: var(--vy-shadow-card);
+  padding: var(--vy-space-8);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.vy-card--hover:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--vy-shadow-lg);
+}
+.vy-card--featured { border: 2px solid var(--vy-green); } /* SOLO il bordo */
+.vy-card--dark {
+  background: var(--vy-on-dark-card-bg);
+  border: 1px solid var(--vy-on-dark-border);
+  box-shadow: none;
+}
+
+/* ---- badge pill ("CONSIGLIATO") ---- */
+.vy-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--vy-font-body);
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--vy-white);
+  background: var(--vy-green);
+  padding: 5px 12px;
+  border-radius: var(--vy-radius-pill);
+}
+
+/* ---- bottoni (da ds/Button.module.css) ---- */
+.vy-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--vy-font-body);
+  font-weight: 600;
+  line-height: 1;
+  border-radius: var(--vy-radius-pill);
+  border: 1px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  text-align: center;
+  transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease,
+    transform 0.16s ease;
+}
+.vy-btn:active { transform: translateY(1px); }
+.vy-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.vy-btn--sm { padding: 8px 16px; font-size: 13px; }
+.vy-btn--md { padding: 12px 24px; font-size: 15px; }
+.vy-btn--lg { padding: 15px 32px; font-size: 16px; }
+.vy-btn--full { width: 100%; }
+
+.vy-btn--primary { background: var(--vy-green); color: var(--vy-white); }
+.vy-btn--primary:hover { background: var(--vy-green-dark); }
+.vy-btn--dark { background: var(--vy-black); color: var(--vy-white); }
+.vy-btn--dark:hover { background: #000; }
+.vy-btn--secondary {
+  background: transparent;
+  color: var(--vy-black);
+  border-color: var(--vy-gray-light);
+}
+.vy-btn--secondary:hover { background: var(--vy-gray-bg); }
+.vy-btn--ghost { background: transparent; color: var(--vy-green); }
+.vy-btn--ghost:hover { color: var(--vy-green-dark); }
+/* secondary su sfondo scuro / foto */
+.vy-btn--on-dark.vy-btn--secondary {
+  color: var(--vy-white);
+  border-color: rgba(255, 255, 255, 0.55);
+}
+.vy-btn--on-dark.vy-btn--secondary:hover { background: rgba(255, 255, 255, 0.1); }
+
+/* ---- focus accessibile ---- */
+:focus-visible {
+  outline: 2px solid var(--vy-green);
+  outline-offset: 2px;
+}
+
+/* ---- movimento ridotto ---- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .vy-card,
+  .vy-btn { transition: none; }
+  .vy-card--hover:hover { transform: none; }
+}

@@ -1,0 +1,16 @@
+/* ============================================================
+   VYMOTION — STYLES (entry)
+   Un solo file da linkare: importa tutti i token e le utility.
+   Fonte dei valori: vymotion-site/src/styles/tokens.css,
+   vymotion-site/src/app/globals.css, brand/tokens/design-tokens-v2.json.
+   Nessun valore inventato: dove la fonte tace è marcato [DA VERIFICARE].
+   ============================================================ */
+
+@import "./fonts.css";
+@import "./colors.css";
+@import "./typography.css";
+@import "./spacing.css";
+@import "./radii-shadow.css";
+@import "./shapes.css";
+@import "./grid.css";
+@import "./base.css";

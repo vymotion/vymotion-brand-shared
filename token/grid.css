@@ -1,0 +1,66 @@
+/* ============================================================
+   VYMOTION — GRIGLIA
+   DERIVATO DAL SITO: container max 1200px, padding-inline 32px (20px
+   sotto 720px), gutter unico 40px, griglia a 12 colonne (.vy-grid).
+   Fonte: vymotion-site/src/styles/tokens.css + globals.css.
+
+   PROPOSTA (dichiarata come tale): il collasso 12 → 8 → 4 colonne e i
+   breakpoint 1024/640 NON esistono nel sito, che usa breakpoint propri
+   (920px per gli split, 860px per header e footer, 720px per il ritmo,
+   560px per le griglie strette). Sono una generalizzazione per costruire
+   layout nuovi (slide, mockup, schermate) con lo stesso ritmo.
+   Verificare contro il sito quando la precisione conta. [DA VALIDARE]
+   ============================================================ */
+
+:root {
+  /* --- derivati dal sito --- */
+  --vy-grid-max-width: 1200px;  /* = --vy-container-max */
+  --vy-grid-gutter: 40px;       /* = --vy-gutter */
+  --vy-grid-margin: 32px;       /* = --vy-space-8, padding-inline del container */
+  --vy-grid-columns: 12;        /* = .vy-grid del sito */
+
+  /* --- proposta, non presente nel sito --- */
+  --vy-bp-sm: 640px;
+  --vy-bp-md: 1024px;
+  --vy-bp-lg: 1200px;
+}
+
+/* Breakpoint reali del sito, per riferimento:
+   720px  → .vy-section 64px, container 20px
+   860px  → header (nav+CTA nascosti) e footer (3 → 2 colonne)
+   900px  → hero da 2 colonne a 1
+   920px  → split e griglie di card da 2–3 colonne a 1
+   560px  → statRow 2 colonne, footer 1 colonna, testimonianze padding 32px */
+
+/* --- collasso proposto --- */
+@media (max-width: 1023px) {
+  :root {
+    --vy-grid-columns: 8;
+    --vy-grid-gutter: 24px;
+    --vy-grid-margin: 32px;
+  }
+}
+@media (max-width: 639px) {
+  :root {
+    --vy-grid-columns: 4;
+    --vy-grid-gutter: 16px;
+    --vy-grid-margin: 20px; /* = --vy-space-5, come il container del sito */
+  }
+}
+
+/* ------------------------------------------------------------
+   UTILITY
+   .vy-container + .vy-grid sono quelle del sito (vedi base.css).
+   .vy-grid-wrap / .vy-grid-row usano i token di questo file e servono
+   per layout fuori dal sito (slide, mockup).
+   ------------------------------------------------------------ */
+.vy-grid-wrap {
+  max-width: var(--vy-grid-max-width);
+  margin-inline: auto;
+  padding-inline: var(--vy-grid-margin);
+}
+.vy-grid-row {
+  display: grid;
+  grid-template-columns: repeat(var(--vy-grid-columns), minmax(0, 1fr));
+  column-gap: var(--vy-grid-gutter);
+}

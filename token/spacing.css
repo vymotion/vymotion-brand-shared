@@ -1,0 +1,41 @@
+/* ============================================================
+   VYMOTION — SPAZI E DENSITÀ
+   Fonte: vymotion-site/src/styles/tokens.css (scala 4px, container,
+   gutter) + design-tokens-v2.json (density.*).
+   ============================================================ */
+
+:root {
+  /* ---- Scala 4px ---- */
+  --vy-space-1: 4px;
+  --vy-space-2: 8px;
+  --vy-space-3: 12px;
+  --vy-space-4: 16px;
+  --vy-space-5: 20px;
+  --vy-space-6: 24px;
+  --vy-space-8: 32px;
+  --vy-space-10: 40px;
+  --vy-space-12: 48px;
+  --vy-space-16: 64px;
+  --vy-space-24: 96px;
+
+  /* ---- Ritmo verticale del sito (globals.css) ---- */
+  --vy-section-pad: var(--vy-space-24);        /* 96px, padding-block di .vy-section */
+  --vy-section-pad-mobile: var(--vy-space-16); /* 64px sotto 720px */
+  --vy-container-pad: var(--vy-space-8);       /* 32px, padding-inline del container */
+  --vy-container-pad-mobile: var(--vy-space-5);/* 20px sotto 720px */
+
+  /* ---- Layout ---- */
+  --vy-container-max: 1200px;
+  --vy-gutter: 40px; /* gutter unico: split 50/50 e card row cadono sulle stesse linee */
+
+  /* ---- Densità: l'UNICA divergenza ammessa tra app e gestionale ---- */
+  /* app clienti */
+  --vy-density-app-font: 16px;
+  --vy-density-app-touch: 44px;
+  --vy-density-app-card-pad: 24px;   /* intervallo 20–24px */
+  --vy-density-app-column-max: 448px;
+  /* gestionale */
+  --vy-density-gest-font: 14px;
+  --vy-density-gest-touch: 36px;
+  --vy-density-gest-card-pad: 16px;
+}

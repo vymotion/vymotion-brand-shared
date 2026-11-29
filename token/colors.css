@@ -1,0 +1,112 @@
+/* ============================================================
+   VYMOTION — COLORI
+   Fonte primaria: vymotion-site/src/styles/tokens.css (valori del SITO,
+   che hanno priorità). Semantici, tier e scala neutri calda:
+   brand/tokens/design-tokens-v2.json.
+   Regola dura: nei componenti nessun hex/rgb/oklch inline. Solo var(--vy-*).
+   ============================================================ */
+
+:root {
+  /* ---- Colori brand (tokens.css del sito) ---- */
+  --vy-green: #588652;          /* IL colore: accento, CTA, parola-chiave dei titoli */
+  --vy-black: #1d1d1b;          /* testo, titoli, sezioni scure. Mai #000 */
+  --vy-gray: #9d9d9c;           /* secondario, label, forme */
+  --vy-white: #ffffff;          /* canvas dominante */
+
+  /* ---- Derivati verde ---- */
+  --vy-green-dark: #3f6139;     /* hover bottone primario */
+  --vy-green-deep: #2c4a2a;     /* fondo scuro della rampa (design-tokens-v2.json) */
+  --vy-green-soft: #e8f0e7;     /* fill tenue, success bg */
+  --vy-green-tint: rgba(88, 134, 82, 0.12); /* fill radar, velature, ring focus */
+
+  /* ---- Derivati grigio ---- */
+  --vy-gray-ink: #555555;       /* CORPO TESTO su bianco */
+  --vy-gray-light: #d6d6d5;     /* bordi, divisori */
+  --vy-gray-bg: #f4f4f3;        /* sezioni alternate chiare */
+  --vy-gray-shadow: rgba(157, 157, 156, 0.35); /* ombra sfalsata delle forme diagonali */
+
+  /* ---- Scala neutri calda (design-tokens-v2.json → neutral.*) ---- */
+  --vy-neutral-0: #ffffff;
+  --vy-neutral-50: #f6f6f6;
+  --vy-neutral-100: #f4f4f3;
+  --vy-neutral-200: #ececeb;
+  --vy-neutral-300: #d6d6d5;
+  --vy-neutral-400: #b5b5b4;
+  --vy-neutral-500: #9d9d9c;
+  --vy-neutral-600: #7a7a79;
+  --vy-neutral-700: #555555;
+  --vy-neutral-800: #3a3a38;
+  --vy-neutral-900: #1d1d1b;
+
+  /* ---- Stati (sito) ---- */
+  --vy-warning: #e8923a;
+  --vy-danger: #d64545;         /* UNICO rosso del sistema */
+
+  /* ---- Semantici a terna (design-tokens-v2.json → semantic.*) ---- */
+  --vy-success-solid: #588652;
+  --vy-success-fg: #3f6139;
+  --vy-success-bg: #e8f0e7;
+  --vy-success-border: #cfe3cb;
+
+  --vy-warning-solid: #e8923a;
+  --vy-warning-fg: #a3701c;
+  --vy-warning-bg: #fdf3dc;
+  --vy-warning-border: #f3e3bb;
+
+  --vy-danger-solid: #d64545;
+  --vy-danger-fg: #a94444;
+  --vy-danger-bg: #fdeaea;
+  --vy-danger-border: #f2c9c6;
+
+  --vy-info-solid: #41639c;
+  --vy-info-fg: #2c4a80;
+  --vy-info-bg: #eaf0f8;
+  --vy-info-border: #c9d6ea;
+
+  /* Giudizi Check-Up = alias dei semantici (judgment.* nel JSON) */
+  --vy-judgment-ottima: var(--vy-success-solid);
+  --vy-judgment-buona: var(--vy-warning-solid);
+  --vy-judgment-negativa: var(--vy-danger-solid);
+  --vy-judgment-neutra: var(--vy-neutral-300);
+
+  /* ---- Tier abbonamento (tokens.css del sito + tier.* del JSON) ---- */
+  --vy-tier-base: #588652;
+  --vy-tier-plus: #2ba18d;
+  --vy-tier-pro: #8a3ca0;
+  --vy-tier-personal: #41639c; /* solo in design-tokens-v2.json, non nel sito */
+  /* Uniche superfici con gradiente ammesse nel sistema */
+  --vy-tier-base-gradient: linear-gradient(150deg, #4a7546 0%, #3a5e37 55%, #2c4a2a 100%);
+  --vy-tier-plus-gradient: linear-gradient(145deg, #1f7a6e 0%, #2ba18d 50%, #1d6e60 100%);
+  --vy-tier-pro-gradient: linear-gradient(140deg, #4a2c6e 0%, #8a3ca0 38%, #b05ac0 58%, #5a3488 100%);
+  --vy-tier-personal-gradient: linear-gradient(150deg, #41639c 0%, #2c4a80 55%, #1c3459 100%);
+
+  /* ---- Lead text (sottotitoli) ---- */
+  --vy-lead: #33332f;           /* lead su chiaro */
+  --vy-lead-dark: #d4d4d2;      /* lead su nero */
+  --vy-lead-onimg: #ededeb;     /* lead su foto/video */
+
+  /* ---- Sfondi scuri ---- */
+  --vy-footer-bg: #141412;
+  /* superfici su sezione nera (globals.css, .vy-card--dark) */
+  --vy-on-dark-card-bg: rgba(255, 255, 255, 0.04);
+  --vy-on-dark-border: rgba(255, 255, 255, 0.12);
+  /* scrim del hero con video (PageHero.module.css) */
+  --vy-hero-scrim: linear-gradient(
+    90deg,
+    rgba(10, 12, 10, 0.78) 0%,
+    rgba(10, 12, 10, 0.55) 52%,
+    rgba(10, 12, 10, 0.28) 100%
+  );
+}
+
+/* ------------------------------------------------------------
+   NOTE
+   - Il verde è UNIFICATO su #588652. Legacy da migrare: #578552,
+     #578652, #4a7c59, #4a7546 (app/email) e #7C3AED (gestionale).
+     ⚠️ Anche assets/icon.svg (#578652) e assets/chevron.svg (#588552)
+     portano ancora varianti legacy: vedi README, "Lacune".
+   - Contrasto: --vy-gray (#9d9d9c) su bianco NON raggiunge 4.5:1.
+     Solo decorativo o testo grande, mai corpo del testo.
+   - Nessun altro colore è ammesso. Per la dataviz vedi
+     ../applicazioni/grafici.md (proposta, da validare).
+   ------------------------------------------------------------ */

@@ -1,0 +1,44 @@
+/* ============================================================
+   VYMOTION — RAGGI, OMBRE, MOVIMENTO
+   Fonte: vymotion-site/src/styles/tokens.css + globals.css
+          + design-tokens-v2.json (radius.*, elevation.*, motion.*).
+   ============================================================ */
+
+:root {
+  /* ---- Raggi ---- */
+  --vy-radius-sm: 6px;    /* input, badge */
+  --vy-radius-md: 12px;   /* input del form, note */
+  --vy-radius-lg: 16px;   /* card compatte (statCard, miniCard) */
+  --vy-radius-xl: 20px;   /* .vy-card, modali, drawer, card immagine */
+  --vy-radius-2xl: 24px;  /* pannelli grandi (box testimonianze) */
+  --vy-radius-pill: 999px;/* bottoni, chip, tab, badge, dot */
+
+  /* ---- Ombre ---- */
+  /* card: due strati leggerissimi (tokens.css del sito) */
+  --vy-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04), 0 4px 16px rgba(0, 0, 0, 0.04);
+  --vy-shadow-md: 0 4px 16px rgba(29, 29, 27, 0.1);
+  --vy-shadow-lg: 0 12px 32px rgba(29, 29, 27, 0.14); /* hover card */
+  /* overlay/modale: design-tokens-v2.json → elevation.overlay */
+  --vy-shadow-overlay: 0 12px 32px rgba(29, 29, 27, 0.16);
+  /* ring di focus del form (VymotionForm.module.css) */
+  --vy-ring-focus: 0 0 0 3px var(--vy-green-tint);
+
+  /* ---- Movimento ---- */
+  --vy-motion-fast: 0.16s;   /* bottoni, link */
+  --vy-motion-base: 0.18s;   /* hover card */
+  --vy-motion-slow: 0.24s;   /* apertura FAQ */
+  --vy-motion-slower: 0.5s;  /* fade delle slide testimonianze */
+  --vy-motion-ease: ease;
+  --vy-card-hover-lift: -4px;
+}
+
+/* ------------------------------------------------------------
+   REGOLE
+   - Ombra leggerissima e una sola strategia di superficie per prodotto:
+     app clienti (poche card) può tenere l'ombra a due strati; gestionale
+     (tabelle, liste, dashboard) piatto, solo bordo.
+   - Niente bordi colorati decorativi. Unico left-border ammesso:
+     alert di scadenza (e la .note della CTA del sito, 3px verde).
+   - Movimento sobrio 80–300 ms su colore/opacità/posizione.
+     Niente bounce, niente loop decorativi.
+   ------------------------------------------------------------ */
